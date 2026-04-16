@@ -1,0 +1,7 @@
+period_start,period_end,property,category,subcategory,label,amount
+2026-01-01,2026-01-31,Birchwood Duplex,INCOME,Rent,Unit A Rent,2400
+2026-01-01,2026-01-31,Birchwood Duplex,INCOME,Rent,Unit B Rent,2400
+2026-01-01,2026-01-31,Birchwood Duplex,EXPENSE,Property Management,Management Fee,480
+2026-01-01,2026-01-31,Birchwood Duplex,EXPENSE,Insurance,Property Insurance,185
+2026-01-01,2026-01-31,Birchwood Duplex,EXPENSE,Taxes,Property Tax,325
+2026-01-01,2026-01-31,Birchwood Duplex,EXPENSE,Debt Service,Mortgage Payment,1650

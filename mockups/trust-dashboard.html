@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wealth Portal — Trust Dashboard Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #000000;
+    --canvas-raised: rgba(4, 10, 24, 0.88);
+    --card-border: rgba(25, 55, 110, 0.28);
+    --ink: #E8EAF0;
+    --ink-muted: #7A839E;
+    --ink-ghost: #3E4660;
+    --champagne: #C9A96E;
+    --champagne-dim: rgba(201, 169, 110, 0.15);
+    --gain: #4ADE80;
+    --gain-dim: rgba(74, 222, 128, 0.10);
+    --loss: #F87171;
+    --loss-dim: rgba(248, 113, 113, 0.10);
+    --blue-accent: #3B82F6;
+    --purple-accent: #7C5CFC;
+    --teal: #38BDF8;
+    --rose: #F472B6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Geist', sans-serif;
+    background: var(--canvas);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .starfield {
+    position: fixed; inset: 0; z-index: 0; overflow: hidden;
+  }
+  .starfield::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.35), transparent),
+      radial-gradient(1px 1px at 40% 12%, rgba(255,255,255,0.25), transparent),
+      radial-gradient(1px 1px at 68% 30%, rgba(255,255,255,0.3), transparent),
+      radial-gradient(1px 1px at 85% 22%, rgba(255,255,255,0.2), transparent),
+      radial-gradient(1.5px 1.5px at 25% 60%, rgba(255,255,255,0.25), transparent),
+      radial-gradient(1px 1px at 52% 75%, rgba(255,255,255,0.2), transparent),
+      radial-gradient(1px 1px at 8% 68%, rgba(255,255,255,0.25), transparent),
+      radial-gradient(1px 1px at 78% 55%, rgba(255,255,255,0.3), transparent),
+      radial-gradient(1px 1px at 92% 42%, rgba(255,255,255,0.15), transparent),
+      radial-gradient(1.5px 1.5px at 36% 38%, rgba(160,180,255,0.35), transparent),
+      radial-gradient(1px 1px at 60% 50%, rgba(255,255,255,0.18), transparent),
+      radial-gradient(1px 1px at 18% 85%, rgba(255,255,255,0.2), transparent);
+  }
+  .starfield::after {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 800px 600px at 15% 85%, rgba(10, 20, 60, 0.35), transparent),
+      radial-gradient(ellipse 700px 500px at 85% 15%, rgba(8, 18, 50, 0.25), transparent),
+      radial-gradient(ellipse 1200px 400px at 50% 100%, rgba(5, 10, 40, 0.4), transparent);
+  }
+
+  body::after {
+    content: ''; position: fixed; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.015'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999;
+  }
+
+  .app { position: relative; z-index: 1; height: 100vh; display: flex; flex-direction: column; }
+
+  header {
+    height: 64px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; border-bottom: 1px solid var(--card-border);
+    backdrop-filter: blur(20px); background: rgba(2, 4, 12, 0.7); flex-shrink: 0;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-icon {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--champagne), #A8854A);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Instrument Serif', serif; font-size: 18px; color: #000000;
+  }
+  .logo-text { font-family: 'Instrument Serif', serif; font-size: 20px; letter-spacing: -0.02em; }
+  .nav-tabs {
+    display: flex; gap: 4px; background: rgba(255,255,255,0.04);
+    border-radius: 12px; padding: 4px; border: 1px solid var(--card-border);
+  }
+  .nav-tab {
+    padding: 8px 20px; border-radius: 9px; font-size: 13px; font-weight: 500;
+    color: var(--ink-muted); cursor: pointer;
+  }
+  .nav-tab.active {
+    background: rgba(201, 169, 110, 0.15); color: var(--champagne);
+    border: 1px solid rgba(201, 169, 110, 0.2);
+  }
+  .nav-tab:not(.active) { border: 1px solid transparent; }
+  .header-nav { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  .header-nav span { padding: 6px 14px; cursor: pointer; border-radius: 8px; color: var(--ink-muted); }
+  .header-icons { display: flex; gap: 8px; }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--card-border);
+    background: rgba(255,255,255,0.03); display: flex; align-items: center;
+    justify-content: center; color: var(--ink-muted); font-size: 15px;
+  }
+
+  .eyebrow {
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-ghost); font-weight: 500; margin-bottom: 8px;
+  }
+
+  main {
+    flex: 1; display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 18px; padding: 22px 32px; overflow: hidden;
+  }
+
+  .card {
+    background: var(--canvas-raised); border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 24px; backdrop-filter: blur(24px);
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; inset: 0; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(15,30,80,0.12), transparent 60%);
+    pointer-events: none;
+  }
+
+  /* Hero spans 2 cols */
+  .hero-card { grid-column: 1 / 3; }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .hero-value {
+    font-family: 'Instrument Serif', serif; font-size: 52px;
+    letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 12px;
+  }
+  .hero-delta {
+    display: flex; align-items: center; gap: 14px; font-size: 13px; margin-bottom: 20px;
+  }
+  .delta-badge {
+    display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+    border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500;
+  }
+  .delta-badge.gain { background: var(--gain-dim); color: var(--gain); }
+  .delta-label { color: var(--ink-ghost); font-size: 12px; }
+
+  .stats-row { display: flex; gap: 20px; padding-top: 18px; border-top: 1px solid var(--card-border); }
+  .stat { flex: 1; }
+  .stat-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-ghost); font-weight: 500; margin-bottom: 6px; }
+  .stat-value { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500; }
+  .stat-value.gain { color: var(--gain); }
+
+  /* Gauge card */
+  .gauge-card { grid-column: 3 / 4; }
+  .gauge-wrap { display: flex; flex-direction: column; align-items: center; margin-top: 8px; }
+  .gauge-svg { width: 220px; height: 130px; }
+  .gauge-center {
+    margin-top: -20px; text-align: center;
+  }
+  .gauge-center-label { font-size: 10px; letter-spacing: 0.08em; color: var(--ink-ghost); text-transform: uppercase; }
+  .gauge-center-value { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 600; margin-top: 2px; }
+  .gauge-legend { display: flex; gap: 14px; margin-top: 16px; flex-wrap: wrap; justify-content: center; }
+  .gauge-legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink-muted); }
+  .gauge-legend-dot { width: 8px; height: 8px; border-radius: 2px; }
+
+  /* Properties card */
+  .properties-card { grid-column: 1 / 2; }
+  .property-item {
+    padding: 14px 0; border-bottom: 1px solid rgba(100,120,180,0.06);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .property-item:last-child { border-bottom: none; }
+  .prop-name { font-weight: 500; font-size: 14px; }
+  .prop-sub { font-size: 11px; color: var(--ink-ghost); margin-top: 2px; }
+  .prop-equity { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500; text-align: right; }
+  .prop-ltv { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-ghost); margin-top: 2px; text-align: right; }
+  .prop-badge {
+    display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 10px;
+    font-weight: 500; background: var(--gain-dim); color: var(--gain); margin-left: 8px;
+  }
+
+  /* Top Movers */
+  .movers-card { grid-column: 2 / 3; }
+  .mover-item {
+    padding: 12px 0; border-bottom: 1px solid rgba(100,120,180,0.06);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .mover-item:last-child { border-bottom: none; }
+  .mover-left { display: flex; align-items: center; gap: 10px; }
+  .mover-icon {
+    width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center;
+    justify-content: center; font-weight: 600; font-size: 11px;
+  }
+  .mover-name { font-weight: 500; font-size: 13px; }
+  .mover-sub { font-size: 11px; color: var(--ink-ghost); }
+  .mover-right { text-align: right; }
+  .mover-value { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; }
+  .mover-delta { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 2px; }
+
+  /* Cashflow snapshot */
+  .cashflow-card { grid-column: 3 / 4; }
+  .cf-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid rgba(100,120,180,0.06);
+  }
+  .cf-row:last-child { border-bottom: none; }
+  .cf-label { font-size: 13px; color: var(--ink-muted); }
+  .cf-value { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500; }
+
+  .mono { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="starfield"></div>
+<div class="app">
+  <header>
+    <div class="logo">
+      <div class="logo-icon">A</div>
+      <div class="logo-text">Atelier Wealth</div>
+    </div>
+    <div class="nav-tabs">
+      <div class="nav-tab">Personal</div>
+      <div class="nav-tab active">Family Trust</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;">
+      <div class="header-nav">
+        <span style="color:var(--champagne)">Overview</span>
+        <span>Portfolio</span>
+        <span>Real Estate</span>
+        <span>Reports</span>
+      </div>
+      <div class="header-icons">
+        <div class="icon-btn">⌕</div>
+        <div class="icon-btn">⟳</div>
+        <div class="icon-btn">⚙</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <div class="card hero-card">
+      <div class="eyebrow">Total Net Worth</div>
+      <div class="hero-value">$2,874,010</div>
+      <div class="hero-delta">
+        <div class="delta-badge gain">▲ +$1,323</div>
+        <span class="delta-label" style="color:var(--gain)">+0.05% Today</span>
+        <span class="delta-label" style="margin-left:8px;">1W <span style="color:var(--gain)">+0.52%</span></span>
+        <span class="delta-label">1M <span style="color:var(--gain)">+2.87%</span></span>
+        <span class="delta-label">YTD <span style="color:var(--gain)">+$218.9K</span></span>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-label">Liquid</div><div class="stat-value">$742.8K</div></div>
+        <div class="stat"><div class="stat-label">Real Estate</div><div class="stat-value">$1.51M</div></div>
+        <div class="stat"><div class="stat-label">Debt</div><div class="stat-value" style="color:var(--loss);">−$694.0K</div></div>
+        <div class="stat"><div class="stat-label">Cost Basis</div><div class="stat-value">$636.1K</div></div>
+        <div class="stat"><div class="stat-label">Unrealized</div><div class="stat-value gain">+$106.7K</div></div>
+      </div>
+    </div>
+
+    <!-- GAUGE -->
+    <div class="card gauge-card">
+      <div class="eyebrow">Asset Allocation</div>
+      <div class="gauge-wrap">
+        <svg class="gauge-svg" viewBox="0 0 220 130">
+          <!-- Background arc -->
+          <path d="M 20 120 A 90 90 0 0 1 200 120" fill="none" stroke="rgba(100,120,180,0.1)" stroke-width="22" stroke-linecap="round"/>
+          <!-- Real Estate 67% -->
+          <path d="M 20 120 A 90 90 0 0 1 200 120" fill="none" stroke="var(--rose)" stroke-width="22" stroke-linecap="round"
+            stroke-dasharray="189.4 283" stroke-dashoffset="0"/>
+          <!-- Equities 13.2% -->
+          <path d="M 20 120 A 90 90 0 0 1 200 120" fill="none" stroke="var(--blue-accent)" stroke-width="22" stroke-linecap="round"
+            stroke-dasharray="37.4 283" stroke-dashoffset="-194"/>
+          <!-- Crypto 10.1% -->
+          <path d="M 20 120 A 90 90 0 0 1 200 120" fill="none" stroke="#F7931A" stroke-width="22" stroke-linecap="round"
+            stroke-dasharray="28.6 283" stroke-dashoffset="-236"/>
+          <!-- Cash 9.7% -->
+          <path d="M 20 120 A 90 90 0 0 1 200 120" fill="none" stroke="var(--champagne)" stroke-width="22" stroke-linecap="round"
+            stroke-dasharray="27.5 283" stroke-dashoffset="-269"/>
+        </svg>
+        <div class="gauge-center">
+          <div class="gauge-center-label">Total</div>
+          <div class="gauge-center-value">$2.87M</div>
+        </div>
+      </div>
+      <div class="gauge-legend">
+        <div class="gauge-legend-item"><div class="gauge-legend-dot" style="background:var(--rose)"></div>Real Estate 67%</div>
+        <div class="gauge-legend-item"><div class="gauge-legend-dot" style="background:var(--blue-accent)"></div>Equities 13%</div>
+        <div class="gauge-legend-item"><div class="gauge-legend-dot" style="background:#F7931A"></div>Crypto 10%</div>
+        <div class="gauge-legend-item"><div class="gauge-legend-dot" style="background:var(--champagne)"></div>Cash 10%</div>
+      </div>
+    </div>
+
+    <!-- PROPERTIES -->
+    <div class="card properties-card">
+      <div class="eyebrow">Real Estate Portfolio</div>
+      <div style="font-family:'Instrument Serif',serif;font-size:20px;margin-bottom:14px;">Properties</div>
+      <div class="property-item">
+        <div>
+          <div class="prop-name">Birchwood Duplex <span class="prop-badge">Occupied</span></div>
+          <div class="prop-sub">214 Birchwood Lane, Columbus</div>
+        </div>
+        <div>
+          <div class="prop-equity">$313.0K</div>
+          <div class="prop-ltv">LTV 50%</div>
+        </div>
+      </div>
+      <div class="property-item">
+        <div>
+          <div class="prop-name">Lakeside SFR <span class="prop-badge">Occupied</span></div>
+          <div class="prop-sub">1108 Lakeside Dr, Grandview Heights</div>
+        </div>
+        <div>
+          <div class="prop-equity">$287.0K</div>
+          <div class="prop-ltv">LTV 41%</div>
+        </div>
+      </div>
+      <div class="property-item">
+        <div>
+          <div class="prop-name">Short North Condo <span class="prop-badge">Occupied</span></div>
+          <div class="prop-sub">88 E Russell St #412, Columbus</div>
+        </div>
+        <div>
+          <div class="prop-equity">$214.0K</div>
+          <div class="prop-ltv">LTV 46%</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--card-border);display:flex;justify-content:space-between;">
+        <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-ghost);">Total Equity</span>
+        <span class="mono" style="color:var(--champagne);">$814.0K</span>
+      </div>
+    </div>
+
+    <!-- TOP MOVERS -->
+    <div class="card movers-card">
+      <div class="eyebrow">Top Movers</div>
+      <div style="font-family:'Instrument Serif',serif;font-size:20px;margin-bottom:14px;">Today's Contributors</div>
+      <div class="mover-item">
+        <div class="mover-left">
+          <div class="mover-icon" style="background:linear-gradient(135deg,#F7931A22,#F7931A11);color:#F7931A;border:1px solid #F7931A22;">₿</div>
+          <div><div class="mover-name">BTC</div><div class="mover-sub">Bitcoin</div></div>
+        </div>
+        <div class="mover-right">
+          <div class="mover-value">$228.0K</div>
+          <div class="mover-delta" style="color:var(--loss);">−$7,055 · −3.00%</div>
+        </div>
+      </div>
+      <div class="mover-item">
+        <div class="mover-left">
+          <div class="mover-icon" style="background:linear-gradient(135deg,#4A6CF722,#4A6CF711);color:#4A6CF7;border:1px solid rgba(74,108,247,0.15);">V</div>
+          <div><div class="mover-name">VOO</div><div class="mover-sub">Vanguard S&P 500</div></div>
+        </div>
+        <div class="mover-right">
+          <div class="mover-value">$219.6K</div>
+          <div class="mover-delta" style="color:var(--gain);">+$1,262 · +0.58%</div>
+        </div>
+      </div>
+      <div class="mover-item">
+        <div class="mover-left">
+          <div class="mover-icon" style="background:linear-gradient(135deg,var(--gain-dim),rgba(95,185,143,0.05));color:var(--gain);border:1px solid rgba(95,185,143,0.15);">J</div>
+          <div><div class="mover-name">JPM</div><div class="mover-sub">JPMorgan Chase</div></div>
+        </div>
+        <div class="mover-right">
+          <div class="mover-value">$53.7K</div>
+          <div class="mover-delta" style="color:var(--gain);">+$987 · +1.20%</div>
+        </div>
+      </div>
+      <div class="mover-item">
+        <div class="mover-left">
+          <div class="mover-icon" style="background:linear-gradient(135deg,var(--purple-accent)22,var(--purple-accent)11);color:var(--purple-accent);border:1px solid rgba(124,92,252,0.15);">A</div>
+          <div><div class="mover-name">AMZN</div><div class="mover-sub">Amazon.com</div></div>
+        </div>
+        <div class="mover-right">
+          <div class="mover-value">$23.1K</div>
+          <div class="mover-delta" style="color:var(--gain);">+$410 · +1.81%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASHFLOW -->
+    <div class="card cashflow-card">
+      <div class="eyebrow">Monthly Cash Flow · FY 2026</div>
+      <div style="font-family:'Instrument Serif',serif;font-size:20px;margin-bottom:14px;">Rental Income</div>
+      <div class="cf-row">
+        <span class="cf-label">Gross Income</span>
+        <span class="cf-value" style="color:var(--gain);">$10,550</span>
+      </div>
+      <div class="cf-row">
+        <span class="cf-label">Operating Expenses</span>
+        <span class="cf-value" style="color:var(--loss);">−$2,567</span>
+      </div>
+      <div class="cf-row">
+        <span class="cf-label">NOI</span>
+        <span class="cf-value" style="color:var(--gain);">$7,816</span>
+      </div>
+      <div class="cf-row">
+        <span class="cf-label">Debt Service</span>
+        <span class="cf-value" style="color:var(--loss);">−$4,630</span>
+      </div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--card-border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-ghost);">Net Cash Flow</span>
+        <span class="mono" style="color:var(--champagne);font-size:16px;">$3,186 /mo</span>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:12px;">
+        <div style="flex:1;background:var(--gain-dim);border-radius:8px;padding:10px 12px;text-align:center;">
+          <div style="font-size:10px;color:var(--ink-ghost);text-transform:uppercase;letter-spacing:0.08em;">Gross Yield</div>
+          <div class="mono" style="color:var(--gain);margin-top:4px;">8.38%</div>
+        </div>
+        <div style="flex:1;background:var(--champagne-dim);border-radius:8px;padding:10px 12px;text-align:center;">
+          <div style="font-size:10px;color:var(--ink-ghost);text-transform:uppercase;letter-spacing:0.08em;">Cap Rate</div>
+          <div class="mono" style="color:var(--champagne);margin-top:4px;">6.21%</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

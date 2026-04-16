@@ -1,0 +1,152 @@
+// Wealth Portal — single-user personal + family trust dashboard
+// Note: SQLite has no enums; constants live in src/lib/enums.ts and are validated with Zod.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Portfolio {
+  id         String             @id @default(cuid())
+  kind       String             @unique // PERSONAL | TRUST
+  name       String
+  accounts   Account[]
+  properties Property[]
+  snapshots  NetWorthSnapshot[]
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+}
+
+model Account {
+  id          String    @id @default(cuid())
+  portfolioId String
+  portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  kind        String // TAXABLE | RETIREMENT_401K | ROTH_IRA | CRYPTO | CASH | TRUST_BROKERAGE | TRUST_CASH
+  name        String
+  institution String?
+  notes       String?
+  holdings    Holding[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Holding {
+  id        String   @id @default(cuid())
+  accountId String
+  account   Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  kind      String // EQUITY | CRYPTO | CASH
+  symbol    String
+  name      String
+  quantity  Float
+  avgCost   Float
+  sector    String?
+  tags      String?
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([symbol])
+  @@index([accountId])
+}
+
+model Property {
+  id          String            @id @default(cuid())
+  portfolioId String
+  portfolio   Portfolio         @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  name        String
+  address     String
+  city        String?
+  state       String?
+  zip         String?
+  type        String // SINGLE_FAMILY | MULTI_FAMILY | CONDO | TOWNHOUSE | COMMERCIAL | LAND
+  marketValue Float
+  debtBalance Float             @default(0)
+  monthlyRent Float             @default(0)
+  occupancy   String            @default("OCCUPIED") // OCCUPIED | VACANT | PARTIAL | RENOVATION
+  notes       String?
+  statements  IncomeStatement[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model IncomeStatement {
+  id          String       @id @default(cuid())
+  propertyId  String
+  property    Property     @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  periodStart DateTime
+  periodEnd   DateTime
+  notes       String?
+  lines       IncomeLine[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([propertyId, periodStart])
+}
+
+model IncomeLine {
+  id          String          @id @default(cuid())
+  statementId String
+  statement   IncomeStatement @relation(fields: [statementId], references: [id], onDelete: Cascade)
+  category    String // INCOME | EXPENSE
+  subcategory String
+  label       String
+  amount      Float
+}
+
+model NetWorthSnapshot {
+  id              String    @id @default(cuid())
+  portfolioId     String
+  portfolio       Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  date            DateTime
+  totalValue      Float
+  liquidValue     Float
+  realEstateValue Float
+  cashValue       Float
+  debtTotal       Float
+
+  @@unique([portfolioId, date])
+}
+
+model PriceCache {
+  symbol        String   @id
+  kind          String // EQUITY | CRYPTO
+  price         Float
+  previousClose Float
+  changePct     Float
+  source        String
+  updatedAt     DateTime @updatedAt
+}
+
+model NewsCache {
+  id          String   @id @default(cuid())
+  symbol      String
+  headline    String
+  url         String?
+  source      String?
+  summary     String?
+  sentiment   String?
+  publishedAt DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([symbol, publishedAt])
+}
+
+model ResearchSummary {
+  symbol      String   @id
+  narrative   String
+  bullCase    String
+  bearCase    String
+  catalysts   String
+  risks       String
+  sentiment   String?
+  generatedAt DateTime @updatedAt
+}
+
+model AppSetting {
+  key   String @id
+  value String
+}

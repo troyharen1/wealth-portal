@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wealth Portal — Personal Dashboard Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #000000;
+    --canvas-raised: rgba(4, 10, 24, 0.88);
+    --card-border: rgba(25, 55, 110, 0.28);
+    --card-glow: rgba(20, 40, 100, 0.08);
+    --ink: #E8EAF0;
+    --ink-muted: #7A839E;
+    --ink-ghost: #3E4660;
+    --champagne: #C9A96E;
+    --champagne-dim: rgba(201, 169, 110, 0.15);
+    --gain: #4ADE80;
+    --gain-dim: rgba(74, 222, 128, 0.10);
+    --loss: #F87171;
+    --loss-dim: rgba(248, 113, 113, 0.10);
+    --blue-accent: #3B82F6;
+    --purple-accent: #7C5CFC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Geist', sans-serif;
+    background: var(--canvas);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* === STARFIELD === */
+  .starfield {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  /* Dense star layer */
+  .starfield::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      /* Bright stars */
+      radial-gradient(2px 2px at 8% 12%, rgba(255,255,255,0.9), transparent),
+      radial-gradient(2px 2px at 52% 8%, rgba(200,220,255,0.85), transparent),
+      radial-gradient(2.5px 2.5px at 78% 22%, rgba(255,255,255,0.8), transparent),
+      radial-gradient(2px 2px at 35% 45%, rgba(220,230,255,0.75), transparent),
+      radial-gradient(2px 2px at 92% 55%, rgba(255,255,255,0.8), transparent),
+      radial-gradient(2.5px 2.5px at 18% 78%, rgba(200,210,255,0.7), transparent),
+      radial-gradient(2px 2px at 65% 72%, rgba(255,255,255,0.75), transparent),
+      /* Medium stars */
+      radial-gradient(1.5px 1.5px at 15% 25%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 42% 18%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 72% 35%, rgba(200,220,255,0.55), transparent),
+      radial-gradient(1.5px 1.5px at 88% 40%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 28% 62%, rgba(255,255,255,0.45), transparent),
+      radial-gradient(1.5px 1.5px at 55% 52%, rgba(220,230,255,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 82% 82%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 5% 48%, rgba(255,255,255,0.45), transparent),
+      radial-gradient(1.5px 1.5px at 48% 88%, rgba(200,215,255,0.5), transparent),
+      /* Dim stars */
+      radial-gradient(1px 1px at 22% 32%, rgba(255,255,255,0.35), transparent),
+      radial-gradient(1px 1px at 60% 15%, rgba(255,255,255,0.3), transparent),
+      radial-gradient(1px 1px at 95% 28%, rgba(255,255,255,0.25), transparent),
+      radial-gradient(1px 1px at 38% 75%, rgba(255,255,255,0.3), transparent),
+      radial-gradient(1px 1px at 75% 60%, rgba(255,255,255,0.28), transparent),
+      radial-gradient(1px 1px at 12% 92%, rgba(255,255,255,0.25), transparent),
+      radial-gradient(1px 1px at 85% 8%, rgba(255,255,255,0.3), transparent),
+      radial-gradient(1px 1px at 45% 42%, rgba(255,255,255,0.22), transparent),
+      radial-gradient(1px 1px at 68% 90%, rgba(255,255,255,0.28), transparent),
+      radial-gradient(1px 1px at 3% 65%, rgba(255,255,255,0.2), transparent),
+      radial-gradient(1px 1px at 50% 30%, rgba(200,220,255,0.25), transparent),
+      radial-gradient(1px 1px at 98% 70%, rgba(255,255,255,0.22), transparent);
+  }
+  /* Nebula clouds */
+  .starfield::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      /* Main blue-purple nebula — bottom left */
+      radial-gradient(ellipse 900px 500px at 10% 90%, rgba(30, 50, 140, 0.35), transparent),
+      radial-gradient(ellipse 600px 400px at 5% 80%, rgba(80, 40, 160, 0.2), transparent),
+      /* Teal-blue nebula — top right */
+      radial-gradient(ellipse 700px 500px at 90% 10%, rgba(20, 60, 140, 0.3), transparent),
+      radial-gradient(ellipse 400px 350px at 85% 15%, rgba(40, 100, 180, 0.15), transparent),
+      /* Purple wisp — center */
+      radial-gradient(ellipse 500px 300px at 50% 50%, rgba(60, 30, 120, 0.12), transparent),
+      /* Warm accent — lower right */
+      radial-gradient(ellipse 350px 250px at 75% 85%, rgba(100, 40, 80, 0.1), transparent),
+      /* Deep blue wash across bottom */
+      radial-gradient(ellipse 1400px 400px at 50% 100%, rgba(10, 15, 60, 0.5), transparent);
+  }
+
+  /* Extra nebula layer for depth */
+  .nebula-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 300px 300px at 20% 30%, rgba(50, 80, 200, 0.08), transparent),
+      radial-gradient(ellipse 250px 200px at 70% 65%, rgba(120, 50, 180, 0.06), transparent);
+  }
+
+  /* Twinkling animation for select stars */
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+  @keyframes twinkle-slow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.15; }
+  }
+  .twinkle-star {
+    position: fixed;
+    border-radius: 50%;
+    background: white;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .twinkle-star:nth-child(1) { width: 2px; height: 2px; top: 15%; left: 25%; animation: twinkle 3s ease-in-out infinite; }
+  .twinkle-star:nth-child(2) { width: 3px; height: 3px; top: 8%; left: 70%; animation: twinkle 4s ease-in-out 1s infinite; box-shadow: 0 0 6px 1px rgba(180,200,255,0.4); }
+  .twinkle-star:nth-child(3) { width: 2px; height: 2px; top: 55%; left: 90%; animation: twinkle-slow 5s ease-in-out 0.5s infinite; }
+  .twinkle-star:nth-child(4) { width: 2px; height: 2px; top: 80%; left: 40%; animation: twinkle 3.5s ease-in-out 2s infinite; }
+  .twinkle-star:nth-child(5) { width: 3px; height: 3px; top: 35%; left: 5%; animation: twinkle 4.5s ease-in-out 0.8s infinite; box-shadow: 0 0 8px 2px rgba(200,180,255,0.3); }
+  .twinkle-star:nth-child(6) { width: 2px; height: 2px; top: 65%; left: 60%; animation: twinkle-slow 6s ease-in-out 3s infinite; }
+
+  /* === SHOOTING STARS === */
+  @keyframes shoot {
+    0% { transform: translateX(0) translateY(0) scaleX(1); opacity: 0; }
+    3% { opacity: 1; }
+    40% { opacity: 0.7; }
+    100% { transform: translateX(400px) translateY(200px) scaleX(0.5); opacity: 0; }
+  }
+  @keyframes shoot-reverse {
+    0% { transform: translateX(0) translateY(0) scaleX(1); opacity: 0; }
+    5% { opacity: 0.8; }
+    35% { opacity: 0.5; }
+    100% { transform: translateX(-300px) translateY(150px) scaleX(0.3); opacity: 0; }
+  }
+  .shooting-star {
+    position: fixed;
+    height: 1px;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .shooting-star:nth-child(1) {
+    width: 120px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.8), rgba(180,200,255,0.3), transparent);
+    transform: rotate(-25deg);
+    top: 10%; left: 55%;
+    animation: shoot 3.5s ease-in 3s infinite;
+  }
+  .shooting-star:nth-child(2) {
+    width: 80px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.5), transparent);
+    transform: rotate(-30deg);
+    top: 40%; left: 15%;
+    animation: shoot 5s ease-in 9s infinite;
+  }
+  .shooting-star:nth-child(3) {
+    width: 100px;
+    background: linear-gradient(270deg, rgba(200,210,255,0.6), transparent);
+    transform: rotate(20deg);
+    top: 25%; right: 10%;
+    animation: shoot-reverse 4s ease-in 15s infinite;
+  }
+
+  /* === ORBIT RINGS === */
+  .orbit {
+    position: fixed;
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .orbit-1 {
+    width: 700px; height: 700px;
+    top: -250px; right: -200px;
+    border: 1px solid rgba(60, 100, 200, 0.1);
+    box-shadow: 0 0 40px rgba(60, 100, 200, 0.03);
+  }
+  .orbit-2 {
+    width: 1000px; height: 1000px;
+    bottom: -450px; left: -350px;
+    border: 1px solid rgba(100, 60, 180, 0.08);
+    box-shadow: 0 0 60px rgba(100, 60, 180, 0.02);
+  }
+  .orbit-3 {
+    width: 400px; height: 400px;
+    top: 30%; left: 50%;
+    transform: translate(-50%, -50%) rotate(15deg);
+    border: 1px dashed rgba(80, 120, 200, 0.06);
+  }
+
+  /* === PLANET === */
+  .planet {
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 50%;
+  }
+  .planet-small {
+    width: 14px; height: 14px;
+    top: 18%; right: 12%;
+    background: radial-gradient(circle at 35% 35%, rgba(100, 140, 220, 0.5), rgba(40, 60, 120, 0.3), rgba(20, 30, 60, 0.1));
+    box-shadow: 0 0 12px rgba(80, 120, 200, 0.2), inset -2px -2px 4px rgba(0,0,0,0.3);
+  }
+  .planet-tiny {
+    width: 6px; height: 6px;
+    bottom: 25%; left: 8%;
+    background: radial-gradient(circle at 40% 40%, rgba(180, 140, 200, 0.6), rgba(80, 50, 100, 0.2));
+    box-shadow: 0 0 8px rgba(150, 100, 200, 0.15);
+  }
+
+  /* === LAYOUT === */
+  .app { position: relative; z-index: 1; height: 100vh; display: flex; flex-direction: column; }
+
+  /* === HEADER === */
+  header {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    border-bottom: 1px solid var(--card-border);
+    backdrop-filter: blur(20px);
+    background: rgba(2, 4, 12, 0.7);
+    flex-shrink: 0;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--champagne), #A8854A);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Instrument Serif', serif;
+    font-size: 18px;
+    color: #000000;
+    font-weight: 400;
+  }
+  .logo-text {
+    font-family: 'Instrument Serif', serif;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px;
+    padding: 4px;
+    border: 1px solid var(--card-border);
+  }
+  .nav-tab {
+    padding: 8px 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-tab.active {
+    background: rgba(201, 169, 110, 0.15);
+    color: var(--champagne);
+    border: 1px solid rgba(201, 169, 110, 0.2);
+  }
+  .nav-tab:not(.active) { border: 1px solid transparent; }
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-ghost);
+    font-size: 13px;
+  }
+  .header-nav span {
+    padding: 6px 14px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: color 0.2s;
+    color: var(--ink-muted);
+  }
+  .header-nav span:hover { color: var(--ink); }
+  .header-icons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    background: rgba(255,255,255,0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-muted);
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.2s;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.06); color: var(--ink); }
+
+  /* === MAIN === */
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 24px 32px;
+    overflow: hidden;
+  }
+
+  /* === CARDS === */
+  .card {
+    background: var(--canvas-raised);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 28px;
+    backdrop-filter: blur(24px);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(15,30,80,0.12), transparent 60%);
+    pointer-events: none;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-ghost);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  /* === HERO CARD === */
+  .hero-card { grid-column: 1 / 2; grid-row: 1 / 2; }
+  .hero-value {
+    font-family: 'Instrument Serif', serif;
+    font-size: 56px;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .hero-delta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+  .delta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .delta-badge.loss { background: var(--loss-dim); color: var(--loss); }
+  .delta-badge.gain { background: var(--gain-dim); color: var(--gain); }
+  .delta-label {
+    color: var(--ink-ghost);
+    font-size: 12px;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--card-border);
+  }
+  .stat {
+    flex: 1;
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-ghost);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .stat-value.gain { color: var(--gain); }
+  .stat-value.loss { color: var(--loss); }
+
+  /* === CARD TOGGLE === */
+  .card-toggle {
+    display: flex;
+    gap: 2px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 3px;
+    border: 1px solid var(--card-border);
+  }
+  .card-toggle-btn {
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-ghost);
+    cursor: pointer;
+    transition: all 0.25s;
+    border: none;
+    background: none;
+    font-family: 'Geist', sans-serif;
+    letter-spacing: 0.02em;
+  }
+  .card-toggle-btn.active {
+    background: rgba(201, 169, 110, 0.12);
+    color: var(--champagne);
+  }
+  .card-toggle-btn:not(.active):hover { color: var(--ink-muted); }
+
+  /* === DONUT CARD === */
+  .donut-card { grid-column: 2 / 3; grid-row: 1 / 2; }
+  .donut-card .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+  .donut-container {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin-top: 10px;
+  }
+
+  /* === PERFORMANCE CHART === */
+  .perf-container { margin-top: 10px; display: none; }
+  .perf-container.visible { display: block; }
+  .donut-container.hidden { display: none; }
+  .perf-chart-wrap { position: relative; }
+  .perf-chart-svg { width: 100%; height: 200px; }
+  .perf-period-tabs {
+    display: flex; gap: 4px; margin-top: 12px; justify-content: center;
+  }
+  .perf-period-btn {
+    padding: 4px 12px; border-radius: 6px; font-size: 11px; font-weight: 500;
+    color: var(--ink-ghost); cursor: pointer; border: none; background: none;
+    font-family: 'JetBrains Mono', monospace; transition: all 0.2s;
+  }
+  .perf-period-btn.active { background: rgba(201,169,110,0.12); color: var(--champagne); }
+  .perf-period-btn:hover:not(.active) { color: var(--ink-muted); }
+  .perf-stats {
+    display: flex; gap: 16px; margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid var(--card-border);
+  }
+  .perf-stat { flex: 1; text-align: center; }
+  .perf-stat-label { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-ghost); margin-bottom: 4px; }
+  .perf-stat-value { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500; }
+  .donut-wrap {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    flex-shrink: 0;
+  }
+  .donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .donut-center-label { font-size: 10px; letter-spacing: 0.08em; color: var(--ink-ghost); text-transform: uppercase; }
+  .donut-center-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 2px;
+  }
+  .legend {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .legend-name {
+    font-size: 13px;
+    color: var(--ink-muted);
+    min-width: 80px;
+  }
+  .legend-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* === HOLDINGS CARD === */
+  .holdings-card { grid-column: 1 / 3; grid-row: 2 / 3; }
+  .holdings-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+  }
+  .holdings-table th {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-ghost);
+    font-weight: 500;
+    padding: 0 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .holdings-table th:nth-child(n+3) { text-align: right; }
+  .holdings-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid rgba(100,120,180,0.06);
+    font-size: 14px;
+  }
+  .holdings-table td:nth-child(n+3) { text-align: right; }
+  .holdings-table tr:last-child td { border-bottom: none; }
+  .holding-symbol {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .holding-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .holding-icon.btc { background: linear-gradient(135deg, #F7931A22, #F7931A11); color: #F7931A; border: 1px solid #F7931A22; }
+  .holding-icon.voo { background: linear-gradient(135deg, var(--blue-accent)22, var(--blue-accent)11); color: var(--blue-accent); border: 1px solid rgba(74,108,247,0.15); }
+  .holding-icon.eth { background: linear-gradient(135deg, #627EEA22, #627EEA11); color: #627EEA; border: 1px solid #627EEA22; }
+  .holding-icon.cash { background: linear-gradient(135deg, var(--champagne-dim), rgba(201,169,110,0.05)); color: var(--champagne); border: 1px solid rgba(201,169,110,0.15); }
+  .holding-icon.stock { background: linear-gradient(135deg, var(--gain-dim), rgba(95,185,143,0.05)); color: var(--gain); border: 1px solid rgba(95,185,143,0.15); }
+  .holding-name-primary {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .holding-name-sub {
+    font-size: 12px;
+    color: var(--ink-ghost);
+    margin-top: 2px;
+  }
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    font-size: 13px;
+  }
+  .mono-sm {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .today-delta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .unrealized-row {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--card-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .unrealized-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-ghost);
+    font-weight: 500;
+  }
+  .unrealized-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gain);
+  }
+
+  /* === VIEW MY WORK BUTTON === */
+  .view-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: rgba(255,255,255,0.04);
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.2s;
+  }
+
+  /* === SUBTLE NOISE === */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.015'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* SVG donut */
+  .donut-svg { transform: rotate(-90deg); }
+</style>
+</head>
+<body>
+<div class="starfield"></div>
+<div class="nebula-layer"></div>
+<div class="twinkle-star"></div>
+<div class="twinkle-star"></div>
+<div class="twinkle-star"></div>
+<div class="twinkle-star"></div>
+<div class="twinkle-star"></div>
+<div class="twinkle-star"></div>
+<div class="shooting-star"></div>
+<div class="shooting-star"></div>
+<div class="shooting-star"></div>
+<div class="orbit orbit-1"></div>
+<div class="orbit orbit-2"></div>
+<div class="orbit orbit-3"></div>
+<div class="planet planet-small"></div>
+<div class="planet planet-tiny"></div>
+<div class="app">
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">A</div>
+      <div class="logo-text">Atelier Wealth</div>
+    </div>
+    <div class="nav-tabs">
+      <div class="nav-tab active">Personal</div>
+      <div class="nav-tab">Family Trust</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;">
+      <div class="header-nav">
+        <span style="color:var(--champagne)">Overview</span>
+        <span>Portfolio</span>
+        <span>Accounts</span>
+        <span>Reports</span>
+      </div>
+      <div class="header-icons">
+        <div class="icon-btn">⌕</div>
+        <div class="icon-btn">⟳</div>
+        <div class="icon-btn">⚙</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <!-- HERO -->
+    <div class="card hero-card">
+      <div class="eyebrow">Personal Net Worth</div>
+      <div class="hero-value">$771,278</div>
+      <div class="hero-delta">
+        <div class="delta-badge loss">▼ −$1,648</div>
+        <span class="delta-label" style="color:var(--loss)">−0.16% Today</span>
+        <span class="delta-label" style="margin-left:8px;">1W <span style="color:var(--loss)">−0.45%</span></span>
+        <span class="delta-label">1M <span style="color:var(--gain)">+4.82%</span></span>
+        <span class="delta-label">YTD <span style="color:var(--gain)">+$202.0K</span></span>
+      </div>
+      <div class="view-btn">View My Work ↗</div>
+
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-label">Liquid</div>
+          <div class="stat-value">$771.3K</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Cost Basis</div>
+          <div class="stat-value">$569.3K</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Unrealized</div>
+          <div class="stat-value gain">+$202.0K</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DONUT / PERFORMANCE -->
+    <div class="card donut-card">
+      <div class="card-header">
+        <div class="eyebrow" id="chart-eyebrow">Asset Allocation</div>
+        <div class="card-toggle">
+          <button class="card-toggle-btn active" onclick="showView('allocation')">Allocation</button>
+          <button class="card-toggle-btn" onclick="showView('performance')">Performance</button>
+        </div>
+      </div>
+
+      <!-- ALLOCATION VIEW (default) -->
+      <div class="donut-container" id="allocation-view">
+        <div class="donut-wrap">
+          <svg viewBox="0 0 200 200" width="200" height="200" class="donut-svg">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#3B82F6" stroke-width="28"
+              stroke-dasharray="211.1 502.65" stroke-dashoffset="0" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#F7931A" stroke-width="28"
+              stroke-dasharray="125.66 502.65" stroke-dashoffset="-216" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="var(--champagne)" stroke-width="28"
+              stroke-dasharray="110.58 502.65" stroke-dashoffset="-346" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="var(--purple-accent)" stroke-width="28"
+              stroke-dasharray="55.29 502.65" stroke-dashoffset="-461" stroke-linecap="round"/>
+          </svg>
+          <div class="donut-center">
+            <div class="donut-center-label">Total</div>
+            <div class="donut-center-value">$771.3K</div>
+          </div>
+        </div>
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#3B82F6"></div>
+            <span class="legend-name">Equities</span>
+            <span class="legend-pct">42%</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#F7931A"></div>
+            <span class="legend-name">Crypto</span>
+            <span class="legend-pct">25%</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--champagne)"></div>
+            <span class="legend-name">Cash</span>
+            <span class="legend-pct">22%</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--purple-accent)"></div>
+            <span class="legend-name">Retirement</span>
+            <span class="legend-pct">11%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERFORMANCE VIEW (toggled) -->
+      <div class="perf-container" id="performance-view">
+        <div class="perf-chart-wrap">
+          <svg class="perf-chart-svg" viewBox="0 0 440 200" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="perfFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C9A96E" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="0" y1="50" x2="440" y2="50" stroke="rgba(25,55,110,0.15)" stroke-dasharray="4 4"/>
+            <line x1="0" y1="100" x2="440" y2="100" stroke="rgba(25,55,110,0.15)" stroke-dasharray="4 4"/>
+            <line x1="0" y1="150" x2="440" y2="150" stroke="rgba(25,55,110,0.15)" stroke-dasharray="4 4"/>
+            <!-- Y-axis labels -->
+            <text x="4" y="48" fill="#3E4660" font-size="9" font-family="JetBrains Mono">$800K</text>
+            <text x="4" y="98" fill="#3E4660" font-size="9" font-family="JetBrains Mono">$700K</text>
+            <text x="4" y="148" fill="#3E4660" font-size="9" font-family="JetBrains Mono">$600K</text>
+            <!-- Area fill -->
+            <path d="M0,170 C30,165 60,155 90,140 C120,128 150,120 180,105 C210,95 240,88 270,80 C300,72 330,55 360,50 C390,42 420,35 440,30 L440,200 L0,200 Z" fill="url(#perfFill)"/>
+            <!-- Line -->
+            <path d="M0,170 C30,165 60,155 90,140 C120,128 150,120 180,105 C210,95 240,88 270,80 C300,72 330,55 360,50 C390,42 420,35 440,30" fill="none" stroke="#C9A96E" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- End dot -->
+            <circle cx="440" cy="30" r="4" fill="#C9A96E"/>
+            <circle cx="440" cy="30" r="7" fill="none" stroke="rgba(201,169,110,0.3)" stroke-width="2"/>
+            <!-- X-axis labels -->
+            <text x="0" y="195" fill="#3E4660" font-size="9" font-family="JetBrains Mono">Jan</text>
+            <text x="72" y="195" fill="#3E4660" font-size="9" font-family="JetBrains Mono">Mar</text>
+            <text x="145" y="195" fill="#3E4660" font-size="9" font-family="JetBrains Mono">May</text>
+            <text x="218" y="195" fill="#3E4660" font-size="9" font-family="JetBrains Mono">Jul</text>
+            <text x="290" y="195" fill="#3E4660" font-size="9" font-family="JetBrains Mono">Sep</text>
+            <text x="363" y="195" fill="#3E4660" font-size="9" font-family="JetBrains Mono">Nov</text>
+            <text x="420" y="195" fill="#3E4660" font-size="9" font-family="JetBrains Mono">Now</text>
+          </svg>
+        </div>
+        <div class="perf-period-tabs">
+          <button class="perf-period-btn">1W</button>
+          <button class="perf-period-btn">1M</button>
+          <button class="perf-period-btn">3M</button>
+          <button class="perf-period-btn">6M</button>
+          <button class="perf-period-btn active">1Y</button>
+          <button class="perf-period-btn">ALL</button>
+        </div>
+        <div class="perf-stats">
+          <div class="perf-stat">
+            <div class="perf-stat-label">Start</div>
+            <div class="perf-stat-value" style="color:var(--ink-muted);">$569.3K</div>
+          </div>
+          <div class="perf-stat">
+            <div class="perf-stat-label">Current</div>
+            <div class="perf-stat-value">$771.3K</div>
+          </div>
+          <div class="perf-stat">
+            <div class="perf-stat-label">Return</div>
+            <div class="perf-stat-value" style="color:var(--gain);">+35.5%</div>
+          </div>
+          <div class="perf-stat">
+            <div class="perf-stat-label">High</div>
+            <div class="perf-stat-value" style="color:var(--champagne);">$784.1K</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOLDINGS -->
+    <div class="card holdings-card">
+      <div class="card-header">
+        <div>
+          <div class="eyebrow">Positions</div>
+          <div style="font-family:'Instrument Serif',serif;font-size:22px;letter-spacing:-0.02em;">Holdings</div>
+        </div>
+        <div class="view-btn" style="margin-top:0;font-size:12px;padding:8px 16px;">+ Add Holding</div>
+      </div>
+      <table class="holdings-table">
+        <thead>
+          <tr>
+            <th>Position</th>
+            <th>Account</th>
+            <th>Quantity</th>
+            <th>Avg Cost</th>
+            <th>Price</th>
+            <th>Market Value</th>
+            <th>Today</th>
+            <th>Gain</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="holding-symbol">
+                <div class="holding-icon btc">₿</div>
+                <div>
+                  <div class="holding-name-primary">BTC</div>
+                  <div class="holding-name-sub">Bitcoin</div>
+                </div>
+              </div>
+            </td>
+            <td style="color:var(--ink-muted);font-size:13px;">Self-Custody<br><span style="font-size:11px;color:var(--ink-ghost)">Ledger Nano</span></td>
+            <td class="mono">1.8500</td>
+            <td class="mono">$42,100</td>
+            <td class="mono">$97,842</td>
+            <td class="mono" style="color:var(--ink);">$181.0K</td>
+            <td>
+              <div class="today-delta">
+                <span style="color:var(--gain)">+1.79%</span>
+                <span class="mono-sm">+$3,183</span>
+              </div>
+            </td>
+            <td>
+              <div class="today-delta">
+                <span style="color:var(--gain)">+$103.1K</span>
+                <span class="mono-sm">+132.3%</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="holding-symbol">
+                <div class="holding-icon voo">V</div>
+                <div>
+                  <div class="holding-name-primary">VOO</div>
+                  <div class="holding-name-sub">Vanguard S&P 500 ETF</div>
+                </div>
+              </div>
+            </td>
+            <td style="color:var(--ink-muted);font-size:13px;">401(k)<br><span style="font-size:11px;color:var(--ink-ghost)">Empower</span></td>
+            <td class="mono">340.00</td>
+            <td class="mono">$412.55</td>
+            <td class="mono">$548.22</td>
+            <td class="mono" style="color:var(--ink);">$186.4K</td>
+            <td>
+              <div class="today-delta">
+                <span style="color:var(--gain)">+0.43%</span>
+                <span class="mono-sm">+$795</span>
+              </div>
+            </td>
+            <td>
+              <div class="today-delta">
+                <span style="color:var(--gain)">+$46.1K</span>
+                <span class="mono-sm">+32.9%</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="holding-symbol">
+                <div class="holding-icon eth">Ξ</div>
+                <div>
+                  <div class="holding-name-primary">ETH</div>
+                  <div class="holding-name-sub">Ethereum</div>
+                </div>
+              </div>
+            </td>
+            <td style="color:var(--ink-muted);font-size:13px;">Self-Custody<br><span style="font-size:11px;color:var(--ink-ghost)">Ledger Nano</span></td>
+            <td class="mono">18.500</td>
+            <td class="mono">$2,240</td>
+            <td class="mono">$3,421</td>
+            <td class="mono" style="color:var(--ink);">$63.3K</td>
+            <td>
+              <div class="today-delta">
+                <span style="color:var(--gain)">+0.96%</span>
+                <span class="mono-sm">+$600</span>
+              </div>
+            </td>
+            <td>
+              <div class="today-delta">
+                <span style="color:var(--gain)">+$21.9K</span>
+                <span class="mono-sm">+52.7%</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="holding-symbol">
+                <div class="holding-icon stock">Q</div>
+                <div>
+                  <div class="holding-name-primary">QQQ</div>
+                  <div class="holding-name-sub">Invesco QQQ Trust</div>
+                </div>
+              </div>
+            </td>
+            <td style="color:var(--ink-muted);font-size:13px;">401(k)<br><span style="font-size:11px;color:var(--ink-ghost)">Empower</span></td>
+            <td class="mono">160.00</td>
+            <td class="mono">$398.20</td>
+            <td class="mono">$520.44</td>
+            <td class="mono" style="color:var(--ink);">$83.3K</td>
+            <td>
+              <div class="today-delta">
+                <span style="color:var(--gain)">+0.68%</span>
+                <span class="mono-sm">+$562</span>
+              </div>
+            </td>
+            <td>
+              <div class="today-delta">
+                <span style="color:var(--gain)">+$19.6K</span>
+                <span class="mono-sm">+30.7%</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="holding-symbol">
+                <div class="holding-icon cash">$</div>
+                <div>
+                  <div class="holding-name-primary">USD</div>
+                  <div class="holding-name-sub">High-Yield Savings</div>
+                </div>
+              </div>
+            </td>
+            <td style="color:var(--ink-muted);font-size:13px;">Cash<br><span style="font-size:11px;color:var(--ink-ghost)">Marcus</span></td>
+            <td class="mono">84,200</td>
+            <td class="mono">$1.00</td>
+            <td class="mono">$1.00</td>
+            <td class="mono" style="color:var(--ink);">$84.2K</td>
+            <td>
+              <div class="today-delta">
+                <span style="color:var(--ink-ghost)">0.00%</span>
+                <span class="mono-sm">$0</span>
+              </div>
+            </td>
+            <td>
+              <div class="today-delta">
+                <span style="color:var(--ink-ghost)">$0</span>
+                <span class="mono-sm">0.00%</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="unrealized-row">
+        <span class="unrealized-label">Unrealized Gain</span>
+        <span class="unrealized-value">+$202,015 · +35.5%</span>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+function showView(view) {
+  const alloc = document.getElementById('allocation-view');
+  const perf = document.getElementById('performance-view');
+  const eyebrow = document.getElementById('chart-eyebrow');
+  const btns = document.querySelectorAll('.card-toggle-btn');
+
+  if (view === 'performance') {
+    alloc.classList.add('hidden');
+    perf.classList.add('visible');
+    eyebrow.textContent = 'Portfolio Performance';
+    btns[0].classList.remove('active');
+    btns[1].classList.add('active');
+  } else {
+    alloc.classList.remove('hidden');
+    perf.classList.remove('visible');
+    eyebrow.textContent = 'Asset Allocation';
+    btns[1].classList.remove('active');
+    btns[0].classList.add('active');
+  }
+}
+</script>
+</body>
+</html>

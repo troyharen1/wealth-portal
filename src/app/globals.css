@@ -1,0 +1,275 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #000000;
+  color: #E8EAF0;
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-image:
+    /* Nebula clouds */
+    radial-gradient(ellipse 900px 500px at 10% 90%, rgba(30, 50, 140, 0.25), transparent),
+    radial-gradient(ellipse 600px 400px at 5% 80%, rgba(80, 40, 160, 0.12), transparent),
+    radial-gradient(ellipse 700px 500px at 90% 10%, rgba(20, 60, 140, 0.2), transparent),
+    radial-gradient(ellipse 400px 350px at 85% 15%, rgba(40, 100, 180, 0.1), transparent),
+    radial-gradient(ellipse 500px 300px at 50% 50%, rgba(60, 30, 120, 0.06), transparent),
+    radial-gradient(ellipse 350px 250px at 75% 85%, rgba(100, 40, 80, 0.06), transparent),
+    radial-gradient(ellipse 1400px 400px at 50% 100%, rgba(10, 15, 60, 0.35), transparent),
+    /* Star dots */
+    radial-gradient(2px 2px at 8% 12%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 52% 8%, rgba(200,220,255,0.65), transparent),
+    radial-gradient(2px 2px at 78% 22%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(2px 2px at 35% 45%, rgba(220,230,255,0.55), transparent),
+    radial-gradient(2px 2px at 92% 55%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(2px 2px at 18% 78%, rgba(200,210,255,0.5), transparent),
+    radial-gradient(1.5px 1.5px at 15% 25%, rgba(255,255,255,0.45), transparent),
+    radial-gradient(1.5px 1.5px at 42% 18%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1.5px 1.5px at 72% 35%, rgba(200,220,255,0.4), transparent),
+    radial-gradient(1.5px 1.5px at 88% 40%, rgba(255,255,255,0.35), transparent),
+    radial-gradient(1.5px 1.5px at 28% 62%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1.5px 1.5px at 55% 52%, rgba(220,230,255,0.35), transparent),
+    radial-gradient(1px 1px at 22% 32%, rgba(255,255,255,0.25), transparent),
+    radial-gradient(1px 1px at 60% 15%, rgba(255,255,255,0.2), transparent),
+    radial-gradient(1px 1px at 95% 28%, rgba(255,255,255,0.18), transparent),
+    radial-gradient(1px 1px at 38% 75%, rgba(255,255,255,0.22), transparent),
+    radial-gradient(1px 1px at 75% 60%, rgba(255,255,255,0.2), transparent),
+    radial-gradient(1px 1px at 12% 92%, rgba(255,255,255,0.18), transparent),
+    radial-gradient(1px 1px at 85% 8%, rgba(255,255,255,0.22), transparent),
+    radial-gradient(1px 1px at 45% 42%, rgba(255,255,255,0.15), transparent),
+    radial-gradient(1px 1px at 68% 90%, rgba(255,255,255,0.2), transparent),
+    radial-gradient(1px 1px at 3% 65%, rgba(255,255,255,0.15), transparent);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Subtle noise overlay for texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.3;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Twinkling star animation */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Tabular numerals on numbers */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Fine hairline divider */
+.hairline {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(40, 80, 160, 0.15),
+    transparent
+  );
+  height: 1px;
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.1);
+  background-clip: content-box;
+}
+
+/* Selection */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: #E8EAF0;
+}
+
+/* Card base — deep navy glass */
+.card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(6, 12, 28, 0.92) 0%, rgba(4, 8, 20, 0.95) 100%);
+  border: 1px solid rgba(25, 55, 110, 0.28);
+  border-radius: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(40, 80, 160, 0.04),
+    transparent 30%
+  );
+  border-radius: 16px;
+}
+.card-interactive {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.35s ease, background 0.35s ease;
+}
+.card-interactive:hover {
+  border-color: rgba(40, 75, 140, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Thin divider */
+.divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(40, 80, 160, 0.15) 50%,
+    transparent 100%
+  );
+}
+
+/* Tag / pill */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  border: 1px solid rgba(25, 55, 110, 0.28);
+  background: rgba(255, 255, 255, 0.02);
+  color: #7A839E;
+}
+
+/* Label eyebrow */
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #3E4660;
+  font-weight: 500;
+}
+
+/* Input reset */
+.input {
+  background: rgba(4, 8, 20, 0.8);
+  border: 1px solid rgba(25, 55, 110, 0.28);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #E8EAF0;
+  width: 100%;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.input:focus {
+  outline: none;
+  border-color: #3B82F6;
+  background: rgba(6, 12, 28, 0.9);
+}
+.input::placeholder {
+  color: #3E4660;
+}
+
+/* Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid rgba(25, 55, 110, 0.28);
+  background: rgba(6, 12, 28, 0.8);
+  color: #E8EAF0;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.btn:hover {
+  border-color: rgba(40, 75, 140, 0.35);
+  background: rgba(10, 18, 40, 0.9);
+}
+.btn-primary {
+  background: linear-gradient(180deg, #d4b483, #b6935a);
+  color: #000000;
+  border-color: #b6935a;
+  font-weight: 600;
+}
+.btn-primary:hover {
+  background: linear-gradient(180deg, #e0cb99, #c9a96e);
+  border-color: #c9a96e;
+}
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(25, 55, 110, 0.28);
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid rgba(59, 130, 246, 0.5);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Subtle grid backdrop for hero */
+.grid-bg {
+  background-image: linear-gradient(
+      rgba(40, 80, 160, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(40, 80, 160, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Ticker number animation */
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #4ADE80;
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.6);
+  animation: pulseGlow 2s ease-in-out infinite;
+}
